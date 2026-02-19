@@ -1,0 +1,561 @@
+:root {
+	--bg-primary: #1e4fa8;
+	--accent: rgba(255, 165, 0, 0.55);
+	--accent-strong: rgba(255, 190, 85, 0.72);
+	--surface-dark: rgba(0, 0, 0, 0.78);
+	--surface-border: rgba(255, 255, 255, 0.22);
+	--text-main: #ffffff;
+	--text-muted: rgba(255, 255, 255, 0.88);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	width: 100%;
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	line-height: 1.5;
+	min-height: 100svh;
+	color: var(--text-main);
+	background-image:
+		linear-gradient(rgba(15, 31, 58, 0.62), rgba(22, 52, 99, 0.62)),
+		url("drom.jpeg");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+body.page2-bg {
+	background-image: none;
+	background-color: var(--bg-primary);
+}
+
+body.page2-bg .page-screen {
+	padding-top: 58px;
+	padding-bottom: 20px;
+	align-items: flex-start !important;
+}
+
+body.page2-bg .page-screen > .container {
+	max-width: 1200px;
+	width: 100%;
+	padding-left: 12px;
+	padding-right: 12px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+body.page2-bg .page2-carousel-stack {
+	display: grid;
+	gap: 14px;
+}
+
+body.page2-bg .page-carousel {
+	width: 100%;
+	max-width: none;
+	margin: 0 auto;
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+}
+
+body.page2-bg .top-carousel {
+	height: clamp(220px, 30svh, 320px);
+}
+
+body.page2-bg .main-carousel {
+	height: min(72svh, 740px);
+}
+
+body.page2-bg .intro-copy {
+	width: 100%;
+	margin: 8px auto 12px;
+	padding: 14px 18px;
+	border-radius: 14px;
+	background: rgba(255, 165, 0, 0.3);
+	border: 1px solid rgba(255, 165, 0, 0.55);
+}
+
+body.page2-bg .intro-copy h1,
+body.page2-bg .intro-copy p {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+body.page2-bg .page-carousel .carousel-inner,
+body.page2-bg .page-carousel .carousel-item {
+	height: 100%;
+}
+
+body.page2-bg .page-carousel .carousel-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+body.page2-bg .page-carousel .carousel-item {
+	position: relative;
+}
+
+body.page2-bg .page-carousel .carousel-desc {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	text-align: center;
+}
+
+body.page2-bg .top-carousel-caption {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 18px 20px;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+}
+
+body.page2-bg .top-carousel-caption h5 {
+	margin: 0;
+	font-size: clamp(1rem, 2.2vw, 1.4rem);
+	font-weight: 700;
+}
+
+body.page2-bg .top-carousel-caption p {
+	margin: 6px 0 0;
+	font-size: 0.95rem;
+	opacity: 0.94;
+}
+
+body.page2-bg .intro-card {
+	width: 100%;
+	margin: 0 auto 24px;
+}
+
+body.page2-bg .contact-grid {
+	width: 100%;
+	margin: 0 auto 20px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 14px;
+	justify-items: center;
+}
+
+body.page4-page .contact-grid {
+	grid-template-columns: minmax(340px, 1fr) minmax(520px, 1.35fr);
+	align-items: stretch;
+}
+
+body.page4-page .contact-grid > .contact-card {
+	width: 100%;
+}
+
+@media (max-width: 992px) {
+	body.page4-page .contact-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+body.page2-bg .contact-card {
+	background: rgba(0, 0, 0, 0.9);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 14px;
+	padding: 18px;
+	backdrop-filter: blur(4px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+	text-align: center;
+	height: 100%;
+}
+
+body.page2-bg .contact-card h5 {
+	font-weight: 700;
+	margin-bottom: 8px;
+	color: #ffd28d;
+}
+
+body.page2-bg .contact-card p {
+	margin: 0 0 6px;
+	line-height: 1.5;
+	opacity: 0.95;
+}
+
+body.page2-bg .contact-link {
+	color: #ffe3b1;
+	text-decoration: none;
+	border-bottom: 1px solid rgba(255, 227, 177, 0.65);
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+body.page2-bg .contact-link:hover {
+	color: #ffffff;
+	border-color: rgba(255, 255, 255, 0.9);
+}
+
+body.page2-bg .contact-card-highlight {
+	background: rgba(255, 165, 0, 0.9);
+	border-color: rgba(255, 190, 85, 0.7);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+body.page2-bg .contact-image-card {
+	overflow: hidden;
+	padding: 0;
+	min-height: 100%;
+}
+
+body.page2-bg .contact-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+body.login-page .login-card {
+	width: min(560px, 100%);
+	margin: 8px auto 0;
+	background: var(--surface-dark);
+	border: 1px solid var(--surface-border);
+	border-radius: 14px;
+	padding: 20px;
+	backdrop-filter: blur(4px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.login-page .login-form .form-control {
+	background: rgba(255, 255, 255, 0.96);
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	padding: 10px 12px;
+}
+
+body.login-page .login-form .form-control:focus {
+	border-color: rgba(255, 190, 85, 0.9);
+	box-shadow: 0 0 0 3px rgba(255, 190, 85, 0.22);
+}
+
+body.login-page .login-form .form-label {
+	font-weight: 600;
+}
+
+body.login-page .login-btn {
+	margin-top: 8px;
+}
+
+body.login-page .login-message {
+	min-height: 24px;
+	margin: 12px 0 0;
+	font-weight: 600;
+}
+
+body.login-page .login-message.success {
+	color: #9dffb2;
+}
+
+body.login-page .login-message.error {
+	color: #ffd0d0;
+}
+
+body.login-page .login-hint {
+	margin: 6px 0 0;
+	opacity: 0.88;
+	font-size: 0.92rem;
+}
+
+body.login-page .login-hint a {
+	font-weight: 600;
+}
+
+body.dashboard-page .dashboard-card {
+	width: min(980px, 100%);
+	margin: 0 auto;
+	background: var(--surface-dark);
+	border: 1px solid var(--surface-border);
+	border-radius: 14px;
+	padding: 18px;
+	backdrop-filter: blur(4px);
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+body.dashboard-page .content-list {
+	display: grid;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+body.dashboard-page .content-item {
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 10px;
+	padding: 14px;
+}
+
+body.dashboard-page .content-item h3 {
+	margin: 0 0 6px;
+	font-size: 1.1rem;
+	font-weight: 700;
+}
+
+body.dashboard-page .content-item p {
+	margin: 0 0 8px;
+	opacity: 0.95;
+}
+
+body.dashboard-page .content-item small {
+	opacity: 0.82;
+}
+
+body.login-page .login-hint.risk-low {
+	color: #9dffb2;
+}
+
+body.login-page .login-hint.risk-medium {
+	color: #ffe49d;
+}
+
+body.login-page .login-hint.risk-high {
+	color: #ffd0d0;
+}
+
+.navbar-wrap {
+	background: rgba(0, 0, 0, 0.3);
+	backdrop-filter: blur(4px);
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.navbar .container {
+	position: relative;
+	min-height: 56px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.navbar .navbar-brand {
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+	margin: 0;
+	white-space: nowrap;
+}
+
+body.index-page .navbar .navbar-brand {
+	left: 0;
+	transform: none;
+}
+
+.navbar-page-nav {
+	position: absolute;
+	left: 0;
+	right: 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	z-index: 2;
+}
+
+.navbar-btn {
+	top: 0;
+	padding: 8px 18px;
+	font-size: 14px;
+}
+
+.navbar-btn .text-hover {
+	top: 8px;
+	left: 18px;
+}
+
+.navbar-wrap.navbar-hidden {
+	transform: translateY(-120%);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.brand-logo {
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.hero-section {
+	min-height: 100svh;
+	padding-top: 90px;
+	padding-bottom: 48px;
+}
+
+.page-screen {
+	min-height: 100svh;
+	padding-top: 90px;
+	padding-bottom: 48px;
+}
+
+.intro-card {
+	background: rgba(0, 0, 0, 0.35);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 16px;
+	padding: 24px;
+	backdrop-filter: blur(4px);
+}
+
+.intro-card h2,
+.intro-card h3,
+.intro-card p,
+.carousel-desc h5,
+.carousel-desc p {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.intro-card h2 {
+	font-weight: 700;
+	margin-bottom: 10px;
+}
+
+.intro-card h3 {
+	font-size: 1.2rem;
+	font-weight: 600;
+	margin-top: 18px;
+	margin-bottom: 8px;
+}
+
+.intro-card p {
+	opacity: 0.96;
+	line-height: 1.65;
+	margin-bottom: 8px;
+}
+
+.page-carousel {
+	max-width: 900px;
+	margin: 24px auto 0;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.page-carousel,
+.page-carousel .carousel-inner,
+.page-carousel .carousel-item {
+	padding: 0 !important;
+}
+
+.page-carousel .carousel-item img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.carousel-desc {
+	background: rgba(0, 0, 0, 0.42);
+	padding: 14px 16px 16px;
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.carousel-desc h5 {
+	margin: 0 0 6px;
+	font-size: 1.05rem;
+	font-weight: 700;
+}
+
+.carousel-desc p {
+	margin: 0;
+	opacity: 0.92;
+	font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+	.brand-logo {
+		width: 32px;
+		height: 32px;
+	}
+
+	.old-school-btn {
+		padding: 10px 22px;
+		font-size: 14px;
+	}
+
+	.text-hover {
+		top: 10px;
+		left: 22px;
+	}
+
+	.intro-card {
+		padding: 16px;
+	}
+}
+
+.old-school-btn {
+  position: relative;
+  top: 3px;
+  padding: 12px 35px;
+  font-size: 16px;
+  font-weight: bold;
+	color: #111111;
+	opacity: 0.9;
+  background: var(--accent);
+  border: 1px solid rgba(255, 165, 0, 0.8);
+  border-radius: 999px;
+  cursor: pointer;
+  overflow: hidden;
+	transition: background-color 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+}
+
+/* Pressed effect */
+.old-school-btn:active {
+  border-top-color: #404040;
+  border-left-color: #404040;
+  border-right-color: white;
+  border-bottom-color: white;
+  transform: translateY(2px);
+}
+
+/* Text layers */
+.old-school-btn span {
+  display: block;
+	transition: opacity 0.35s ease;
+}
+
+.text-hover {
+  position: absolute;
+  top: 12px;
+  left: 35px;
+  opacity: 0;
+}
+
+/* Hover effect */
+.old-school-btn:hover {
+	background: var(--accent-strong);
+}
+
+.old-school-btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+	outline: 3px solid rgba(255, 190, 85, 0.95);
+	outline-offset: 2px;
+}
+
+.old-school-btn:disabled {
+	opacity: 0.58;
+	cursor: not-allowed;
+}
+
+.old-school-btn:hover .text-default {
+  opacity: 0;
+}
+
+.old-school-btn:hover .text-hover {
+  opacity: 1;
+}

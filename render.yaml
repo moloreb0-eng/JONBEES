@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: jonbees-app
+    env: ruby
+    plan: free
+    buildCommand: bundle install
+    startCommand: bundle exec rackup config.ru -p $PORT -o 0.0.0.0
+    autoDeploy: true
+    envVars:
+      - key: SESSION_SECRET
+        sync: false
+      - key: MASTER_CODE
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: SMTP_ADDRESS
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini

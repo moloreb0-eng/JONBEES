@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="ЖОНБЭЭС контент самбар. Админ контент оруулж, суралцагчид зөвхөн үзэх боломжтой.">
+	<meta name="theme-color" content="#1e4fa8">
+	<meta name="robots" content="noindex, nofollow">
+	<meta property="og:title" content="ЖОНБЭЭС - Контент Самбар">
+	<meta property="og:description" content="Админ контент удирдах, суралцагч контент үзэх самбар.">
+	<meta property="og:type" content="website">
+	<title>ЖОНБЭЭС - КОНТЕНТ САМБАР</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body class="page2-bg dashboard-page">
+	<header class="navbar-wrap fixed-top">
+		<nav class="navbar navbar-expand-lg">
+			<div class="container">
+				<div class="navbar-page-nav">
+					<a href="page5.html">
+						<button class="old-school-btn navbar-btn">
+							<span class="text-default">Нэвтрэх</span>
+							<span class="text-hover">Буцах</span>
+						</button>
+					</a>
+				</div>
+				<a class="navbar-brand d-flex align-items-center gap-2 text-white fw-bold" href="index.html">
+					<img class="brand-logo" src="jon bees logo.png" alt="ЖОНБЭЭС Лого">
+					<span>ЖОНБЭЭС</span>
+				</a>
+			</div>
+		</nav>
+	</header>
+
+	<main class="page-screen d-flex align-items-start">
+		<section class="container text-white pt-3">
+			<div class="intro-copy text-center">
+				<h1 class="display-6 fw-bold mb-2">КОНТЕНТ САМБАР</h1>
+				<p id="dashboardMeta" class="lead mb-0">Нэвтрэлтийн төлөв шалгаж байна...</p>
+			</div>
+
+			<div id="dashboardMessage" class="login-message text-center"></div>
+
+			<div id="adminPanel" class="dashboard-card d-none">
+				<h2 class="h5 mb-3">Админ контент нэмэх</h2>
+				<form id="contentForm" class="login-form" novalidate>
+					<div class="mb-3 text-start">
+						<label for="contentTitle" class="form-label">Гарчиг</label>
+						<input id="contentTitle" class="form-control" type="text" maxlength="140" required>
+					</div>
+					<div class="mb-3 text-start">
+						<label for="contentBody" class="form-label">Агуулга</label>
+						<textarea id="contentBody" class="form-control" rows="4" maxlength="2000" required></textarea>
+					</div>
+					<div class="mb-3 text-start">
+						<label for="contentLink" class="form-label">Холбоос (заавал биш)</label>
+						<input id="contentLink" class="form-control" type="url" placeholder="https://example.com">
+					</div>
+					<button id="contentSubmitBtn" type="submit" class="old-school-btn w-100 login-btn">
+						<span class="text-default">Контент нэмэх</span>
+						<span class="text-hover">Хадгалах</span>
+					</button>
+				</form>
+			</div>
+
+			<div class="dashboard-card mt-3">
+				<div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+					<h2 class="h5 mb-0">Нийт контент</h2>
+					<button id="reloadBtn" type="button" class="old-school-btn navbar-btn">
+						<span class="text-default">Шинэчлэх</span>
+						<span class="text-hover">Дахин</span>
+					</button>
+				</div>
+				<div id="contentList" class="content-list"></div>
+			</div>
+
+			<div class="text-center mt-3">
+				<button id="logoutBtn" type="button" class="old-school-btn">
+					<span class="text-default">Гарах</span>
+					<span class="text-hover">Logout</span>
+				</button>
+			</div>
+		</section>
+	</main>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="script.js"></script>
+	<script>
+		const dashboardMeta = document.getElementById('dashboardMeta');
+		const dashboardMessage = document.getElementById('dashboardMessage');
+		const adminPanel = document.getElementById('adminPanel');
+		const contentForm = document.getElementById('contentForm');
+		const contentSubmitBtn = document.getElementById('contentSubmitBtn');
+		const reloadBtn = document.getElementById('reloadBtn');
+		const logoutBtn = document.getElementById('logoutBtn');
+		const contentList = document.getElementById('contentList');
+
+		let currentRole = null;
+
+		function showMessage(text, success = false) {
+			dashboardMessage.textContent = text;
+			dashboardMessage.className = 'login-message text-center';
+			dashboardMessage.classList.add(success ? 'success' : 'error');
+		}
+
+		function setBusy(button, busy) {
+			if (!button) return;
+			button.disabled = busy;
+		}
+
+		function renderItems(items) {
+			if (!Array.isArray(items) || items.length === 0) {
+				contentList.innerHTML = '<p class="mb-0">Одоогоор контент алга байна.</p>';
+				return;
+			}
+
+			contentList.innerHTML = items.map((item) => {
+				const linkHtml = item.link ? `<p class="mb-2"><a class="contact-link" href="${item.link}" target="_blank" rel="noopener noreferrer">${item.link}</a></p>` : '';
+				const createdAt = item.createdAt ? new Date(item.createdAt).toLocaleString('mn-MN') : '';
+				return `
+					<article class="content-item">
+						<h3>${item.title}</h3>
+						<p>${item.body}</p>
+						${linkHtml}
+						<small>Оруулсан: ${item.createdBy || '-'} ${createdAt ? `| ${createdAt}` : ''}</small>
+					</article>
+				`;
+			}).join('');
+		}
+
+		async function loadSession() {
+			const response = await fetch('/api/session');
+			const state = await response.json();
+			if (!state.loggedIn) {
+				window.location.href = 'page5.html';
+				return null;
+			}
+			currentRole = state.role;
+			dashboardMeta.textContent = `Нэвтэрсэн хэрэглэгч: ${state.user} | Эрх: ${state.role || '-'}`;
+			adminPanel.classList.toggle('d-none', currentRole !== 'admin');
+			return state;
+		}
+
+		async function loadContent() {
+			setBusy(reloadBtn, true);
+			try {
+				const response = await fetch('/api/content');
+				const result = await response.json();
+				if (!result.success) {
+					showMessage(result.message || 'Контент ачаалж чадсангүй.');
+					return;
+				}
+				renderItems(result.items);
+			} catch (err) {
+				showMessage('Сервертэй холбогдож чадсангүй.');
+			} finally {
+				setBusy(reloadBtn, false);
+			}
+		}
+
+		contentForm.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			if (currentRole !== 'admin') {
+				showMessage('Контент оруулах эрх зөвхөн админд байна.');
+				return;
+			}
+
+			const title = document.getElementById('contentTitle').value.trim();
+			const body = document.getElementById('contentBody').value.trim();
+			const link = document.getElementById('contentLink').value.trim();
+
+			if (!title || !body) {
+				showMessage('Гарчиг болон агуулгаа бөглөнө үү.');
+				return;
+			}
+
+			setBusy(contentSubmitBtn, true);
+			try {
+				const response = await fetch('/api/content', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ title, body, link })
+				});
+				const result = await response.json();
+				showMessage(result.message || 'Хүсэлт амжилтгүй.', !!result.success);
+				if (result.success) {
+					contentForm.reset();
+					await loadContent();
+				}
+			} catch (err) {
+				showMessage('Сервертэй холбогдож чадсангүй.');
+			} finally {
+				setBusy(contentSubmitBtn, false);
+			}
+		});
+
+		reloadBtn.addEventListener('click', loadContent);
+
+		logoutBtn.addEventListener('click', async () => {
+			setBusy(logoutBtn, true);
+			try {
+				await fetch('/api/logout', { method: 'POST' });
+				window.location.href = 'page5.html';
+			} catch (err) {
+				showMessage('Гарахад алдаа гарлаа.');
+				setBusy(logoutBtn, false);
+			}
+		});
+
+		(async () => {
+			await loadSession();
+			await loadContent();
+		})();
+	</script>
+</body>
+</html>
